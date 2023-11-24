@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>daily: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/ahorine/leetcode/internal/daily/1561maxCoins.go (100.0%)</option>
+				
+				<option value="file1">github.com/ahorine/leetcode/internal/daily/1630arithmethicSubarrays.go (100.0%)</option>
+				
+				<option value="file2">github.com/ahorine/leetcode/internal/daily/1685sumAbsDiff.go (100.0%)</option>
+				
+				<option value="file3">github.com/ahorine/leetcode/internal/daily/2147divideCorridor.go (100.0%)</option>
+				
+				<option value="file4">github.com/ahorine/leetcode/internal/l75/1071gcdStrings.go (100.0%)</option>
+				
+				<option value="file5">github.com/ahorine/leetcode/internal/l75/1768mergeStringsAlternately.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package daily
+
+import "slices"
+
+// 20231124
+// Problem 1561: Maximum Number of Coins You Can Get
+// https://leetcode.com/problems/maximum-number-of-coins-you-can-get
+// Difficulty: Medium
+
+// maxCoins returns the maximum number of coins you can get by following the rules below:
+// - There are 3n piles of coins of varying size.
+// - In each step, you will choose any 3 piles of coins (not necessarily consecutive).
+// - Take the second largest pile of coins and add it to your collection.
+// - Return the maximum number of coins you can get.
+func maxCoins(piles []int) int <span class="cov8" title="1">{
+        var ans int
+        // Sort the piles in ascending order.
+        slices.Sort(piles)
+        // Drop the first n/3 piles, as we'll never choose them.
+        piles = piles[len(piles)/3:]
+        // Sum every other pile, as we'll always choose the largest pile.
+        for i := 0; i &lt; len(piles); i += 2 </span><span class="cov8" title="1">{
+                ans += piles[i]
+        }</span>
+        <span class="cov8" title="1">return ans</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package daily
+
+import "slices"
+
+// 20231123
+// Problem 1630: Arithmetic Subarrays
+// https://leetcode.com/problems/arithmetic-subarrays
+// Difficulty: Medium
+
+// This solution is not the most efficient, as there's a number theory solution that doesn't
+// require sorting. However, this solution is simple and easy to understand, and still passes
+// all the test cases in LeetCode.
+
+// checkArithmeticSubarrays returns a slice of booleans indicating whether each subarray
+// defined by the given l and r slices is an arithmetic sequence.
+func checkArithmeticSubarrays(nums []int, l []int, r []int) []bool <span class="cov8" title="1">{
+        var results []bool
+        for i := 0; i &lt; len(l); i++ </span><span class="cov8" title="1">{
+                // We need to make a copy of the subarray because we're going to sort it.
+                subarray := make([]int, r[i]-l[i]+1)
+                copy(subarray, nums[l[i]:r[i]+1])
+                results = append(results, isArithmetic(subarray))
+        }</span>
+        <span class="cov8" title="1">return results</span>
+}
+
+// isArithmetic returns true if the given slice of integers is an arithmetic sequence, and
+// false otherwise.
+func isArithmetic(nums []int) bool <span class="cov8" title="1">{
+        // Base cases that don't require sorting.
+        if len(nums) &lt; 2 </span><span class="cov8" title="1">{
+                return false
+        }</span> else<span class="cov8" title="1"> if len(nums) == 2 </span><span class="cov8" title="1">{
+                return true
+        }</span>
+        // Sort the slice and check if the difference between each pair of numbers is the same.
+        <span class="cov8" title="1">slices.Sort(nums)
+        diff := nums[1] - nums[0]
+        for i := 2; i &lt; len(nums); i++ </span><span class="cov8" title="1">{
+                if nums[i]-nums[i-1] != diff </span><span class="cov8" title="1">{
+                        return false
+                }</span>
+        }
+        <span class="cov8" title="1">return true</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package daily
+
+// 20231125
+// Problem 1685: Sum of Absolute Differences in a Sorted Array
+// https://leetcode.com/problems/sum-of-absolute-differences-in-a-sorted-array
+// Difficulty: Medium
+
+// Turns out calculating the suffix sum wasn't necessary, and likely cost some memory.
+// Per a comment on the problem, just the prefix is needed:
+// result[i] = (nums[i]*i - pre[i]) + (pre[n]-pre[i] - nums[i]*(n-i))
+
+// getSumAbsoluteDifferences returns an array ans of length n, where ans[i] is the sum of
+// absolute differences between nums[i] and all the other elements in the array.
+func getSumAbsoluteDifferences(nums []int) []int <span class="cov8" title="1">{
+        var (
+                ans, prefix, suffix = make([]int, len(nums)), make([]int, len(nums)), make([]int, len(nums))
+                n                   = len(nums)
+        )
+        // Calculate the prefix and suffix sums.
+        prefix[0] = nums[0]
+        suffix[n-1] = nums[n-1]
+        for i := 1; i &lt; len(nums); i++ </span><span class="cov8" title="1">{
+                prefix[i] = prefix[i-1] + nums[i]
+                suffix[n-i-1] = suffix[n-i] + nums[n-i-1]
+        }</span>
+        // We can calculate the answer for each index i by using the prefix and suffix sums.
+        <span class="cov8" title="1">for i := 0; i &lt; len(nums); i++ </span><span class="cov8" title="1">{
+                left := i*nums[i] - prefix[i]
+                right := suffix[i] - nums[i]*(n-i-1)
+                ans[i] = left + right
+        }</span>
+        <span class="cov8" title="1">return ans</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package daily
+
+// 20231128
+// Problem 2147: Number of Ways to Divide a Long Corridor
+// https://leetcode.com/problems/number-of-ways-to-divide-a-long-corridor
+// Difficulty: Hard
+
+// numberOfWays returns the number of ways to divide the corridor.
+func numberOfWays(corridor string) int <span class="cov8" title="1">{
+        var (
+                ans, seenSeats, seenPlants int
+        )
+        // Iterate over each character in the corridor.
+        for _, c := range corridor </span><span class="cov8" title="1">{
+                if c == 'S' </span><span class="cov8" title="1">{
+                        seenSeats++
+                        if seenSeats == 2 &amp;&amp; ans &lt; 1 </span><span class="cov8" title="1">{
+                                // We only start caring about the number of plants when we've seen two seats.
+                                ans = 1
+                        }</span> else<span class="cov8" title="1"> if seenSeats == 3 </span><span class="cov8" title="1">{
+                                // We've seen a third seat, so we sum the answer with seenPlants+1, with the modulo to prevent an overflow.
+                                ans = ans * (seenPlants + 1) % (1e9 + 7)
+                                // Reset the seen seats and plants.
+                                seenSeats = 1
+                                seenPlants = 0
+                        }</span>
+                } else<span class="cov8" title="1"> if seenSeats == 2 </span><span class="cov8" title="1">{
+                        // We only care about the number of plants when we've seen two seats.
+                        seenPlants++
+                }</span>
+        }
+        // If there are an odd number of seats, then there are no ways to divide the corridor.
+        <span class="cov8" title="1">if seenSeats == 1 </span><span class="cov8" title="1">{
+                return 0
+        }</span>
+        <span class="cov8" title="1">return ans</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package l75
+
+import (
+        "strings"
+)
+
+// 20231125
+// LeetCode 75
+// Problem 1071: Greatest Common Divisor of Strings
+// https://leetcode.com/problems/greatest-common-divisor-of-strings
+// Difficulty: Easy
+
+// This solution can be simplified further. If str1 + str2 != str2 + str1, then return "".
+// If they are equal, str[:gcd] is the greatest common divisor of str1 and str2.
+
+// gcdOfStrings returns the greatest common divisor of strings str1 and str2.
+func gcdOfStrings(str1 string, str2 string) string <span class="cov8" title="1">{
+        // If str1 == str2, return str1.
+        if str1 == str2 </span><span class="cov8" title="1">{
+                return str1
+        }</span>
+        // If either string is empty, return "".
+        <span class="cov8" title="1">if len(str1) == 0 || len(str2) == 0 </span><span class="cov8" title="1">{
+                return ""
+        }</span>
+        // Find the greatest common divisor of the lengths of str1 and str2.
+        <span class="cov8" title="1">gcd := getGCD(len(str1), len(str2))
+        gcdStr := str1[:gcd]
+        // If str1[:gcd] is a divisor of str1 and str2, return str1[:gcd].
+        if str1 == strings.Repeat(gcdStr, len(str1)/gcd) &amp;&amp; str2 == strings.Repeat(gcdStr, len(str2)/gcd) </span><span class="cov8" title="1">{
+                return gcdStr
+        }</span>
+        <span class="cov8" title="1">return ""</span>
+
+}
+
+// getGCD returns the greatest common divisor of two integers.
+func getGCD(a, b int) int <span class="cov8" title="1">{
+        // Euclidean algorithm
+        if a == 0 </span><span class="cov8" title="1">{
+                return b
+        }</span>
+        <span class="cov8" title="1">return getGCD(b%a, a)</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package l75
+
+// 20231124
+// LeetCode 75
+// Problem 1768: Merge Strings Alternately
+// https://leetcode.com/problems/merge-strings-alternately
+// Difficulty: Easy
+
+// Optimal solution evidently uses a string builder.
+
+// mergeAlternately returns the merge of word1 and word2, where the merge is formed by
+// alternating the letters in word1 and word2, starting with word1. If one of the words
+// is longer than the other, then the remaining letters in the longer word should be
+// appended at the end of the merge.
+func mergeAlternately(word1 string, word2 string) string <span class="cov8" title="1">{
+        var ans []byte
+        // Iterate over the shorter word, then append the remaining letters of the longer word.
+        short := min(len(word1), len(word2))
+        for i := 0; i &lt; short; i++ </span><span class="cov8" title="1">{
+                ans = append(ans, word1[i], word2[i])
+        }</span>
+
+        // Append the remaining letters of the longer word.
+        <span class="cov8" title="1">if len(word1) &gt; len(word2) </span><span class="cov8" title="1">{
+                ans = append(ans, word1[short:]...)
+        }</span> else<span class="cov8" title="1"> if len(word2) &gt; len(word1) </span><span class="cov8" title="1">{
+                ans = append(ans, word2[short:]...)
+        }</span>
+
+        <span class="cov8" title="1">return string(ans)</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
